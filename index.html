@@ -11,23 +11,22 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
   </head>
   <body class="bg-[#F8FAFC]">
     <div id="app" class="flex flex-col md:flex-row min-h-screen">
-      <!-- Mobile Header -->
-      <div
-        class="md:hidden flex items-center justify-between p-4 bg-[#33302E] text-white"
-      >
+      <div class="md:hidden flex items-center justify-between p-4 bg-[#33302E] text-white">
         <h1 class="text-2xl font-bold tracking-tighter">CORE</h1>
-        <button id="mobile-menu-toggle" class="text-2xl">
-          <i class="bi bi-list"></i>
+        <button id="mobile-menu-toggle" class="text-2xl" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation" tabindex="0">
+          <i class="bi bi-list" aria-hidden="true"></i>
         </button>
       </div>
 
-      <!-- Sidebar -->
       <aside
         id="sidebar"
         class="sidebar hidden md:flex flex-col justify-between transition-all duration-300"
+        role="navigation"
+        aria-hidden="true"
       >
         <div>
           <div class="logo mb-10 hidden md:flex items-center justify-between">
@@ -47,7 +46,7 @@
               <span class="flex-grow">My Info</span>
               <i class="bi bi-chevron-right text-[10px] opacity-50"></i>
             </a>
-            <a href="#" class="nav-item active">
+            <a href="#" class="nav-item">
               <i class="bi bi-people-fill me-4"></i>
               <span>People</span>
             </a>
@@ -80,141 +79,86 @@
         </div>
       </aside>
 
-      <!-- Main Content -->
       <main class="main-content flex-grow">
-        <!-- Header -->
-        <header
-          class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4 px-2"
-        >
+        <!-- start hader -->
+        <header class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4 px-2">
           <h2 class="text-2xl font-bold text-gray-800 font-outfit">People</h2>
           <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
-            <div
-              class="flex items-center bg-white px-4 py-1.5 rounded-full border border-gray-100 shadow-sm"
-            >
-              <span
-                class="text-[12px] font-bold text-gray-400 mr-2 border-r pr-2 uppercase"
-                >MST</span
-              >
+            <div class="flex items-center bg-white px-4 py-1.5 rounded-full border border-gray-100 shadow-sm">
+              <span class="text-[12px] font-bold text-gray-400 mr-2 border-r pr-2 uppercase">MST</span>
               <div class="flex items-center">
                 <i class="bi bi-clock mr-2 text-gray-400 text-sm"></i>
-                <span class="text-sm font-bold text-gray-800 tabular-nums"
-                  >02:03:02</span
-                >
+                <span class="text-sm font-bold text-gray-800 tabular-nums">02:03:02</span>
               </div>
             </div>
-            <button
-              class="p-2 text-gray-500 hover:text-gray-800 bg-white rounded-xl border border-gray-100 shadow-sm"
-            >
+            <button class="icon-btn has-tooltip" data-tooltip="Edit profile" aria-label="Edit profile" title="Edit profile">
               <i class="bi bi-pencil-square"></i>
             </button>
-            <button
-              class="p-2 text-gray-500 hover:text-gray-800 bg-white rounded-xl border border-gray-100 shadow-sm relative"
-            >
+            <button class="icon-btn has-tooltip relative" data-tooltip="Messages" aria-label="Messages" title="Messages">
               <i class="bi bi-envelope"></i>
-              <span
-                class="absolute top-1.5 right-2 block h-2 w-2 rounded-full bg-[#F0763D] ring-2 ring-white"
-              ></span>
+              <span class="absolute top-1.5 right-2 block h-2 w-2 rounded-full bg-[#F0763D] ring-2 ring-white"></span>
             </button>
-            <img
-              src="https://i.pravatar.cc/150?u=admin"
-              alt="Admin"
-              class="h-10 w-10 rounded-full border-2 border-white shadow-md"
-            />
+            <img src="https://i.pravatar.cc/150?u=admin" alt="Admin" class="h-10 w-10 rounded-full border-2 border-white shadow-md" loading="lazy" />
           </div>
         </header>
+        <!-- finish hader -->
 
-        <!-- Actions Bar -->
-        <div
-          class="flex flex-col xl:flex-row xl:items-center justify-between gap-6 mb-8 bg-white p-5 rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-50"
-        >
+        <!-- start section -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-6 mb-8 bg-white p-5 rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-50">
           <div class="relative flex-grow max-w-2xl">
-            <i
-              class="bi bi-search absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-lg"
-            ></i>
-            <input
-              type="text"
-              placeholder="Search by Employee Name or Number"
-              class="w-full pl-14 pr-6 py-3.5 bg-gray-50 border-transparent rounded-full focus:bg-white focus:ring-4 focus:ring-orange-50 focus:border-orange-100 transition-all text-sm font-medium"
-            />
+            <i class="bi bi-search absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+            <input type="text" placeholder="Search by Employee Name or Number" class="w-full pl-14 pr-6 py-3.5 bg-gray-50 border-transparent rounded-full focus:bg-white focus:ring-4 focus:ring-orange-50 focus:border-orange-100 transition-all text-sm font-medium" />
           </div>
           <div class="flex flex-wrap items-center gap-3">
-            <button
-              class="p-3 text-gray-500 bg-white border border-gray-100 rounded-2xl hover:bg-gray-50 shadow-sm transition-colors"
-            >
+            <button class="p-3 icon-btn has-tooltip" data-tooltip="Download" aria-label="Download">
               <i class="bi bi-download"></i>
             </button>
-            <button
-              class="p-3 text-gray-500 bg-white border border-gray-100 rounded-2xl hover:bg-gray-50 shadow-sm transition-colors"
-            >
+            <button class="p-3 icon-btn has-tooltip" data-tooltip="Filter" aria-label="Filter">
               <i class="bi bi-funnel"></i>
             </button>
-            <button
-              class="px-7 py-3.5 bg-[#33302E] text-white rounded-2xl hover:opacity-90 transition-opacity font-bold flex items-center shadow-lg shadow-gray-200"
-            >
+            <button class="primary-btn has-tooltip" data-tooltip="Add new employee" aria-label="Add new employee">
               <i class="bi bi-plus-lg mr-2 font-black"></i>
+              Add
             </button>
-            <div
-              class="flex items-center gap-1 bg-gray-100/80 p-1.5 rounded-2xl ml-2"
-            >
-              <button
-                class="p-2.5 bg-white text-gray-800 rounded-xl shadow-sm border border-gray-50"
-              >
+            <div class="flex items-center gap-1 bg-gray-100/80 p-1.5 rounded-2xl ml-2">
+              <button id="view-grid" class="p-2.5 icon-btn has-tooltip" data-tooltip="Grid view" aria-label="Grid view" aria-pressed="true">
                 <i class="bi bi-grid-fill"></i>
               </button>
-              <button class="p-2.5 text-gray-400 hover:text-gray-600">
+              <button id="view-list" class="p-2.5 icon-btn has-tooltip" data-tooltip="List view" aria-label="List view" aria-pressed="false">
                 <i class="bi bi-distribute-vertical"></i>
               </button>
-              <button class="p-2.5 text-gray-400 hover:text-gray-600">
+              <button class="p-2.5 icon-btn has-tooltip" data-tooltip="More" aria-label="More">
                 <i class="bi bi-diagram-3"></i>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Employee Grid -->
-        <div
-          id="employee-grid"
-          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"
-        >
-          <!-- Cards will be populated here -->
-        </div>
+        <div id="employee-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
 
-        <!-- Footer Pagination -->
-        <footer
-          class="mt-12 flex flex-col sm:flex-row items-center justify-between gap-6 px-4 pb-12"
-        >
+        <footer class="mt-12 flex flex-col sm:flex-row items-center justify-between gap-6 px-4 pb-12">
           <div class="flex items-center space-x-3">
-            <span
-              class="text-sm font-bold text-gray-400 uppercase tracking-wider"
-              >Rows per page:</span
-            >
+            <span class="text-sm font-bold text-gray-400 uppercase tracking-wider">Rows per page:</span>
             <div class="relative">
-              <select
-                class="appearance-none bg-white border border-gray-100 rounded-xl px-4 py-2 pr-10 text-sm font-bold text-gray-700 shadow-sm focus:ring-2 focus:ring-orange-50 outline-none"
-              >
+              <select class="appearance-none bg-white border border-gray-100 rounded-xl px-4 py-2 pr-10 text-sm font-bold text-gray-700 shadow-sm focus:ring-2 focus:ring-orange-50 outline-none">
                 <option>100</option>
               </select>
-              <i
-                class="bi bi-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-[10px]"
-              ></i>
+              <i class="bi bi-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-[10px]"></i>
             </div>
           </div>
           <div class="flex items-center gap-8">
             <span class="text-sm font-bold text-gray-400">1-100 of 500</span>
             <div class="flex gap-2">
-              <button
-                class="p-2.5 text-gray-300 hover:text-gray-900 transition-colors"
-              >
+              <button class="p-2.5 icon-btn has-tooltip" data-tooltip="Previous page" aria-label="Previous page">
                 <i class="bi bi-chevron-left font-bold"></i>
               </button>
-              <button
-                class="p-2.5 text-gray-300 hover:text-gray-900 transition-colors"
-              >
+              <button class="p-2.5 icon-btn has-tooltip" data-tooltip="Next page" aria-label="Next page">
                 <i class="bi bi-chevron-right font-bold"></i>
               </button>
             </div>
           </div>
         </footer>
+        <!-- finish section -->
       </main>
     </div>
 
