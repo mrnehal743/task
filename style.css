@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+  --brand-brown: #33302E;
+  --brand-primary: #F0763D;
+  --bg-main: #F8FAFC;
+  --card-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.04);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-main);
+  color: #1E293B;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-outfit {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Sidebar Responsive Handlers */
+.sidebar {
+  background-color: var(--brand-brown);
+  width: 280px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  color: white;
+  padding: 32px 16px;
+  z-index: 50;
+}
+
+.sidebar.mobile-open {
+  display: flex !important;
+  position: fixed;
+  width: 100%;
+}
+
+.main-content {
+  padding: 32px;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 16px;
+  }
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 24px;
+  border-radius: 14px;
+  color: #94A3B8;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: white;
+}
+
+.nav-item.active {
+  background-color: white;
+  color: var(--brand-brown);
+  border-radius: 16px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.card-employee {
+  background: white;
+  border-radius: 35px;
+  padding: 48px 24px;
+  text-align: center;
+  border: 1px solid #F1F5F9;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--card-shadow);
+}
+
+.card-employee:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+  border-color: #E2E8F0;
+}
+
+.avatar-container {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 28px;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 4px;
+  background: white;
+  border: 1px solid #F1F5F9;
+}
+
+.status-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* Custom transitions for the search input focus */
+input:focus {
+  outline: none;
+}
